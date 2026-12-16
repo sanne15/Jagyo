@@ -12,7 +12,7 @@
 - 부수, 획수, 각국 한자 목록(교육용 기초한자, 상용한자, 通用规范汉字 등)
 - 모든 값의 출처 표기와 출처 간 불일치 리포트
 
-API와 웹 화면은 개발 중입니다.
+웹 화면은 개발 중입니다.
 
 ## 빌드
 
@@ -30,6 +30,42 @@ python3 pipeline/build.py --unihan raw/unihan \
 | `build/jagyo.sqlite` | 통합 DB (스키마: `pipeline/schema.sql`) |
 | `build/REPORT.md` | 규모와 커버리지 |
 | `build/conflicts.csv` | 출처 간 불일치 목록 |
+
+## API
+
+| 경로 | 내용 |
+|---|---|
+| `/v1/char/{한자 \| U+XXXX}` | 한 글자의 읽기, 이체자, 태그 |
+| `/v1/chars?q={문자열}` | 문자열 속 한자 일괄 조회 (50자까지) |
+| `/v1/search?lang={ko\|ja\|zh}&value={읽기}` | 읽기로 한자 찾기 |
+| `/v1/search?lang=ko&hun={훈}` | 한국 훈으로 한자 찾기 |
+| `/v1/sources` | 출처와 라이선스 |
+
+```sh
+curl https://<배포 주소>/v1/char/樂
+```
+
+```json
+{
+  "char": "樂",
+  "ko": [{ "eum": "락", "dueum": ["낙"], "hun": ["즐길", "즐거울"], "sources": ["kanjidic2", "libhangul", "unihan"] }],
+  "ja": { "on": [{ "value": "ガク", "sources": ["kanjidic2", "unihan"] }], "kun": [{ "value": "たのしむ", "okurigana": ["たの.しむ"] }] },
+  "zh": [{ "pinyin": "lè", "primary": true }],
+  "variants": [{ "char": "楽", "type": "ja_new" }]
+}
+```
+
+Cloudflare Workers와 D1에 배포합니다.
+
+```sh
+python3 pipeline/export_d1.py --db build/jagyo.sqlite --out build/d1.sql
+cd api && npm install
+npx wrangler d1 create jagyo        # 출력된 database_id를 wrangler.toml에 넣는다
+npm run seed:remote
+npm run deploy
+```
+
+로컬 실행은 `npm run seed:local && npm run dev`입니다.
 
 ## 데이터 출처
 

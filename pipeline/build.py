@@ -300,10 +300,11 @@ def write_db(c, out):
             for base in eums[cp]:
                 if base != value and dueum(base) == value:
                     dueum_of = base
-        rows.append((cp, lang, kind, value, gloss, source, field, note, dueum_of))
+        rows.append((cp, lang, kind, value, norm_for_compare(lang, kind, value), gloss,
+                     source, field, note, dueum_of))
     db.executemany(
-        "INSERT INTO reading (cp,lang,kind,value,gloss,source_id,field,note,dueum_of) "
-        "VALUES (?,?,?,?,?,?,?,?,?)", rows)
+        "INSERT INTO reading (cp,lang,kind,value,value_norm,gloss,source_id,field,note,dueum_of) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?)", rows)
     db.executemany("INSERT OR IGNORE INTO variant VALUES (?,?,?,?)", sorted(c.variants))
     db.executemany("INSERT OR IGNORE INTO tag VALUES (?,?,?,?)", sorted(c.tags))
     db.commit()
