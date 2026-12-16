@@ -1,0 +1,14 @@
+{
+  "name": "jagyo-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "seed:local": "wrangler d1 execute jagyo --local --file ../build/d1.sql",
+    "seed:remote": "wrangler d1 execute jagyo --remote --file ../build/d1.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.174.0"
+  }
+}

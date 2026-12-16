@@ -1,0 +1,18 @@
+name = "jagyo-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jagyo"
+# `npx wrangler d1 create jagyo`가 알려 주는 값으로 바꾼다.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# IP당 60초에 120회. 캐시에 있는 응답은 세지 않는다.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 120
+  period = 60

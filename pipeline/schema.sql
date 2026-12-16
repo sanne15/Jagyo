@@ -28,6 +28,7 @@ CREATE TABLE reading (
   lang      TEXT NOT NULL,
   kind      TEXT NOT NULL,
   value     TEXT NOT NULL,
+  value_norm TEXT NOT NULL, -- 검색용: ja는 경계 기호 제거 + 히라가나, 그 외는 value와 같음
   gloss     TEXT,
   source_id TEXT NOT NULL REFERENCES source(id),
   field     TEXT,       -- 원본 필드명 (예: kHangul, ja_kun)
@@ -35,7 +36,8 @@ CREATE TABLE reading (
   dueum_of  TEXT        -- ko 전용: 두음법칙 적용형이면 본음 (낙 -> 락). 규칙으로 추정한 값
 );
 CREATE INDEX reading_cp ON reading(cp, lang, kind);
-CREATE INDEX reading_value ON reading(lang, kind, value);
+CREATE INDEX reading_value ON reading(lang, kind, value_norm);
+CREATE INDEX reading_gloss ON reading(gloss) WHERE gloss IS NOT NULL;
 
 CREATE TABLE variant (
   cp         INTEGER NOT NULL REFERENCES character(cp),
