@@ -55,15 +55,9 @@ curl https://<배포 주소>/v1/char/樂
 }
 ```
 
-Cloudflare Workers와 D1에 배포합니다.
-
-```sh
-python3 pipeline/export_d1.py --db build/jagyo.sqlite --out build/d1.sql
-cd api && npm install
-npx wrangler d1 create jagyo        # 출력된 database_id를 wrangler.toml에 넣는다
-npm run seed:remote
-npm run deploy
-```
+Cloudflare Workers와 D1에 배포합니다. `main`에 push하면 GitHub Actions가 Worker를 배포하고,
+데이터 갱신은 Actions 탭의 `deploy` 워크플로를 `seed`에 체크해 실행합니다.
+저장소 비밀값 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`가 필요합니다.
 
 로컬 실행은 `npm run seed:local && npm run dev`입니다.
 

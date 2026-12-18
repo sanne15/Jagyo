@@ -5,8 +5,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "jagyo"
-# `npx wrangler d1 create jagyo`가 알려 주는 값으로 바꾼다.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "4ca4145a-07a0-44d8-aa26-e009fef33746"
 
 # IP당 60초에 120회. 캐시에 있는 응답은 세지 않는다.
 [[ratelimits]]
